@@ -31,6 +31,9 @@ class _UiCacheImageState extends State<UiCacheImage> {
   }
 
   Future<void> loadImage() async {
+    if (widget.src.isEmpty) {
+      return;
+    }
     final loadId = ++_loadId;
 
     final result = await cachedImage(
