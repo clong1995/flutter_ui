@@ -70,7 +70,7 @@ class _UiUploadImageWidgetState extends State<UiUploadImageWidget> {
   @override
   void didUpdateWidget(covariant UiUploadImageWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (listEquals(oldWidget.list,widget.list)) {
+    if (!listEquals(oldWidget.list,widget.list)) {
       imageList = widget.list ?? [];
     }
   }
