@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:fn_device/fn_device.dart';
 import 'package:fn_nav/fn_nav.dart';
@@ -64,6 +65,14 @@ class _UiUploadImageWidgetState extends State<UiUploadImageWidget> {
       imageList = widget.list ?? [];
     }*/
     return widget.limit == null ? single() : multiple();
+  }
+
+  @override
+  void didUpdateWidget(covariant UiUploadImageWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (listEquals(oldWidget.list,widget.list)) {
+      imageList = widget.list ?? [];
+    }
   }
 
   Widget multiple() => GridView.builder(
@@ -223,11 +232,7 @@ class _UiUploadImageWidgetState extends State<UiUploadImageWidget> {
 }
 
 class _PhotoViewer extends StatefulWidget {
-  const new({
-    required this.index,
-    required this.images,
-    this.onDelete,
-  });
+  const new({required this.index, required this.images, this.onDelete});
 
   final int index;
   final List<String> images;
