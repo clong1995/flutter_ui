@@ -12,8 +12,11 @@ dependencies:
   flutter:
     sdk: flutter
   thermion_flutter: ^0.7.0
-  vector_math: ^2.4.4
+#  vector_math: ^2.4.4
   material_ui: ^1.11.1
+  path_provider: ^2.1.6
+  http: ^1.6.0
+  path: ^1.9.1
 
 dev_dependencies:
   #flutter_lints: ^6.0.0
@@ -35,7 +38,9 @@ flutter:
   #
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
-
+  assets:
+    - assets/default_env_skybox.ktx
+    - assets/default_env_ibl.ktx
   # To add custom fonts to your package, add a fonts section here,
   # in this "flutter" section. Each entry in this list should have a
   # "family" key with the font family name, and a "fonts" key with a

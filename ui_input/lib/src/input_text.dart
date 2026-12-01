@@ -90,7 +90,7 @@ class _UiInputTextState extends State<UiInputText> {
     return Container(
       padding: padding,
       width: widget.width ?? 128.r,
-      height: height(),
+      // height: height(),
       decoration: decoration(),
       child: Row(
         spacing: widget.spacing ?? 5.r,
@@ -172,6 +172,7 @@ class _UiInputTextState extends State<UiInputText> {
       readOnly: widget.onChanged == null,
       obscureText: widget.obscureText && obscure,
       style: textStyle(),
+      minLines: widget.maxLines,
       maxLines: widget.maxLines,
       cursorColor: UiTheme.primaryColor,
       backgroundCursorColor: UiTheme.grey200,
@@ -182,13 +183,13 @@ class _UiInputTextState extends State<UiInputText> {
     ),
   );
 
-  double height() =>
+  /*double height() =>
       padding.top +
           padding.bottom +
           widget.maxLines *
               (textStyle().fontSize ?? 14.r) *
               (textStyle().height ?? 1.25) +
-          (decoration().border?.top.width ?? 1) * 2;
+          (decoration().border?.top.width ?? 1) * 2;*/
 
   BoxDecoration decoration() {
     if (widget.decoration == null) {
