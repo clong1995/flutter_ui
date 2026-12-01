@@ -8,11 +8,18 @@ import 'package:material_ui/material_ui.dart' show Icons;
 import 'package:ui_cache_image/src/common.dart';
 
 class UiCacheImage extends StatefulWidget {
-  const new(this.src, {super.key, this.fit, this.thumbnail = false});
+  const new(
+    this.src, {
+    super.key,
+    this.fit,
+    this.thumbnail = false,
+    this.filterQuality = FilterQuality.medium,
+  });
 
   final String src;
   final BoxFit? fit;
   final bool thumbnail;
+  final FilterQuality filterQuality;
 
   @override
   State<UiCacheImage> createState() => _UiCacheImageState();
@@ -37,9 +44,9 @@ class _UiCacheImageState extends State<UiCacheImage> {
     final loadId = ++_loadId;
 
     final result = await cachedImage(
-      src: widget.src,
+      /* src: widget.src,
       fit: widget.fit,
-      thumbnail: widget.thumbnail,
+      thumbnail: widget.thumbnail,*/
     );
 
     if (!mounted || loadId != _loadId) {
@@ -57,7 +64,8 @@ class _UiCacheImageState extends State<UiCacheImage> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.src != widget.src ||
         oldWidget.fit != widget.fit ||
-        oldWidget.thumbnail != widget.thumbnail) {
+        oldWidget.thumbnail != widget.thumbnail ||
+        oldWidget.filterQuality != widget.filterQuality) {
       if (oldWidget.src != widget.src) {
         debugPrint('image src changed');
         setState(() => loading = true);
@@ -66,14 +74,16 @@ class _UiCacheImageState extends State<UiCacheImage> {
     }
   }
 
-  Future<Widget> cachedImage({
+  Future<Widget> cachedImage(
+    /*{
     required String src,
     required BoxFit? fit,
     required bool thumbnail,
-  }) async {
-    var imgSrc = src;
+  }*/
+  ) async {
+    var imgSrc = widget.src;
 
-    if (thumbnail) {
+    if (widget.thumbnail) {
       final original = Uri.parse(imgSrc);
       final uri = original.replace(
         queryParameters: {
@@ -85,7 +95,12 @@ class _UiCacheImageState extends State<UiCacheImage> {
     }
 
     if (kIsWeb) {
-      return Image.network(imgSrc, fit: fit, gaplessPlayback: true);
+      return Image.network(
+        imgSrc,
+        fit: widget.fit,
+        gaplessPlayback: true,
+        filterQuality: widget.filterQuality,
+      );
     }
 
     final tempDir = await tempDirectory();
@@ -94,7 +109,12 @@ class _UiCacheImageState extends State<UiCacheImage> {
     final imageFile = File('$tempDir/$md5');
 
     if (imageFile.existsSync()) {
-      return Image.file(imageFile, fit: fit, gaplessPlayback: true);
+      return Image.file(
+        imageFile,
+        fit: widget.fit,
+        gaplessPlayback: true,
+        filterQuality: widget.filterQuality,
+      );
     }
 
     //请求新的图片
@@ -104,7 +124,12 @@ class _UiCacheImageState extends State<UiCacheImage> {
 
     if (response.statusCode == 200) {
       await imageFile.writeAsBytes(response.bodyBytes);
-      return Image.memory(response.bodyBytes, fit: fit, gaplessPlayback: true);
+      return Image.memory(
+        response.bodyBytes,
+        fit: widget.fit,
+        gaplessPlayback: true,
+        filterQuality: widget.filterQuality,
+      );
     }
 
     debugPrint('request new image error: ${response.statusCode}');
