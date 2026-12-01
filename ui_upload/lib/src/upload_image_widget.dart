@@ -55,13 +55,14 @@ class _UiUploadImageWidgetState extends State<UiUploadImageWidget> {
   void initState() {
     super.initState();
     spacing = widget.spacing ?? 5.r;
+    imageList = widget.list ?? [];
   }
 
   @override
   Widget build(BuildContext context) {
-    if (imageList.isEmpty) {
+    /*if (imageList.isEmpty) {
       imageList = widget.list ?? [];
-    }
+    }*/
     return widget.limit == null ? single() : multiple();
   }
 
