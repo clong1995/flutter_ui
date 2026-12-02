@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:ui_dashed_border/src/dashed_border_painter.dart';
 
-class DashedBorderBox extends StatelessWidget {
+class UiDashedBorder extends StatelessWidget {
   final Widget child;
   final Color? color;
   final double? strokeWidth;
@@ -10,7 +10,7 @@ class DashedBorderBox extends StatelessWidget {
   final double? radius;
   final EdgeInsets padding;
 
-  const DashedBorderBox({
+  const UiDashedBorder({
     super.key,
     required this.child,
     this.radius,
