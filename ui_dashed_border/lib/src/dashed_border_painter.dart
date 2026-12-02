@@ -2,19 +2,19 @@ import 'package:material_ui/material_ui.dart';
 import 'package:rpx/ext.dart';
 
 class DashedBorderPainter extends CustomPainter {
-  final Color? color;
-  final double? strokeWidth;
-  final double? dashLength; // 每段实线长度
-  final double? gapLength; // 间隔长度
-  final double? radius;
-
-  DashedBorderPainter({
+  new({
     this.color,
     this.strokeWidth,
     this.dashLength,
     this.gapLength,
     this.radius,
   });
+
+  final Color? color;
+  final double? strokeWidth;
+  final double? dashLength; // 每段实线长度
+  final double? gapLength; // 间隔长度
+  final double? radius;
 
   @override
   void paint(Canvas canvas, Size size) {

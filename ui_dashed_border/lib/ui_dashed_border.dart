@@ -2,17 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:ui_dashed_border/src/dashed_border_painter.dart';
 
 class UiDashedBorder extends StatelessWidget {
-  final Widget child;
-  final Color? color;
-  final double? strokeWidth;
-  final double? dashLength; // 每段实线长度
-  final double? gapLength; // 间隔长度
-  final double? radius;
-  final EdgeInsets padding;
-
-  const UiDashedBorder({
-    super.key,
+  const new({
     required this.child,
+    super.key,
     this.radius,
     this.color,
     this.padding = EdgeInsets.zero,
@@ -20,6 +12,14 @@ class UiDashedBorder extends StatelessWidget {
     this.dashLength,
     this.gapLength,
   });
+
+  final Widget child;
+  final Color? color;
+  final double? strokeWidth;
+  final double? dashLength; // 每段实线长度
+  final double? gapLength; // 间隔长度
+  final double? radius;
+  final EdgeInsets padding;
 
   @override
   Widget build(BuildContext context) {
