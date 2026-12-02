@@ -7,6 +7,7 @@ class UiDashedBorder extends StatelessWidget {
     super.key,
     this.borderRadius,
     this.color,
+    this.backgroundColor,
     this.padding = EdgeInsets.zero,
     this.strokeWidth,
     this.dashLength,
@@ -15,6 +16,7 @@ class UiDashedBorder extends StatelessWidget {
 
   final Widget child;
   final Color? color;
+  final Color? backgroundColor;
   final double? strokeWidth;
   final double? dashLength; // 每段实线长度
   final double? gapLength; // 间隔长度
@@ -35,7 +37,7 @@ class UiDashedBorder extends StatelessWidget {
         padding: padding,
         decoration: BoxDecoration(
           borderRadius: borderRadius ?? .zero,
-          color: color,
+          color: backgroundColor,
         ),
         clipBehavior: .antiAlias,
         child: child,
