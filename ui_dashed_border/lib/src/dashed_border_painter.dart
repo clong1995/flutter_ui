@@ -7,19 +7,19 @@ class DashedBorderPainter extends CustomPainter {
     this.strokeWidth,
     this.dashLength,
     this.gapLength,
-    this.radius,
+    this.borderRadius,
   });
 
   final Color? color;
   final double? strokeWidth;
   final double? dashLength; // 每段实线长度
   final double? gapLength; // 间隔长度
-  final double? radius;
+  final BorderRadius? borderRadius;
 
   @override
   void paint(Canvas canvas, Size size) {
     final sw = strokeWidth ?? 1.r;
-    final r = radius ?? 0;
+    final br = borderRadius ?? .zero;
     final c = color ?? Colors.grey;
 
     final paint = Paint()
@@ -31,9 +31,7 @@ class DashedBorderPainter extends CustomPainter {
     // 内缩半个线宽，避免边框被裁切
     final inset = sw / 2;
     final rect = Rect.fromLTWH(inset, inset, size.width - sw, size.height - sw);
-
-    final path = Path()
-      ..addRRect(RRect.fromRectAndRadius(rect, Radius.circular(r)));
+    final path = Path()..addRRect(br.toRRect(rect));
 
     canvas.drawPath(_buildDashPath(path), paint);
   }
@@ -59,5 +57,5 @@ class DashedBorderPainter extends CustomPainter {
       strokeWidth != old.strokeWidth ||
       dashLength != old.dashLength ||
       gapLength != old.gapLength ||
-      radius != old.radius;
+      borderRadius != old.borderRadius;
 }

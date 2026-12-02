@@ -5,7 +5,7 @@ class UiDashedBorder extends StatelessWidget {
   const new({
     required this.child,
     super.key,
-    this.radius,
+    this.borderRadius,
     this.color,
     this.padding = EdgeInsets.zero,
     this.strokeWidth,
@@ -18,7 +18,7 @@ class UiDashedBorder extends StatelessWidget {
   final double? strokeWidth;
   final double? dashLength; // 每段实线长度
   final double? gapLength; // 间隔长度
-  final double? radius;
+  final BorderRadius? borderRadius;
   final EdgeInsets padding;
 
   @override
@@ -26,12 +26,20 @@ class UiDashedBorder extends StatelessWidget {
     return CustomPaint(
       painter: DashedBorderPainter(
         color: color,
-        radius: radius,
+        borderRadius: borderRadius,
         strokeWidth: strokeWidth,
         dashLength: dashLength,
         gapLength: gapLength,
       ),
-      child: Padding(padding: padding, child: child),
+      child: Container(
+        padding: padding,
+        decoration: BoxDecoration(
+          borderRadius: borderRadius ?? .zero,
+          color: color,
+        ),
+        clipBehavior: .antiAlias,
+        child: child,
+      ),
     );
   }
 }
