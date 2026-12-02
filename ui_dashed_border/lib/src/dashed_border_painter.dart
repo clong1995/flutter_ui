@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:rpx/ext.dart';
 
 class DashedBorderPainter extends CustomPainter {
   final Color? color;
@@ -17,8 +18,8 @@ class DashedBorderPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final sw = strokeWidth ?? 1;
-    final r = radius ?? 1;
+    final sw = strokeWidth ?? 1.r;
+    final r = radius ?? 0;
     final c = color ?? Colors.grey;
 
     final paint = Paint()
@@ -38,8 +39,8 @@ class DashedBorderPainter extends CustomPainter {
   }
 
   Path _buildDashPath(Path source) {
-    final dl = dashLength ?? 1;
-    final gl = gapLength ?? 1;
+    final dl = dashLength ?? 1.r;
+    final gl = gapLength ?? 1.r;
     final result = Path();
     for (final metric in source.computeMetrics()) {
       double distance = 0;
