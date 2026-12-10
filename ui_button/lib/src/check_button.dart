@@ -22,23 +22,28 @@ class UiCheckButton extends StatefulWidget {
 }
 
 class _UiCheckButtonState extends State<UiCheckButton> {
+  bool checked = false;
+  @override
+  void initState() {
+    super.initState();
+    checked = widget.checked;
+  }
+
   @override
   Widget build(BuildContext context) {
     final color = UiTheme.primaryColor;
     final Widget child = Container(
       constraints: BoxConstraints(minHeight: 24.r),
       decoration: BoxDecoration(
-        color: widget.checked ? color.withAlpha(25) : const Color(0xFFFFFFFF),
+        color: checked ? color.withAlpha(25) : const Color(0xFFFFFFFF),
         borderRadius: BorderRadius.circular(5.r),
-        border: Border.all(
-          color: widget.checked ? color : const Color(0xFF9E9E9E),
-        ),
+        border: Border.all(color: checked ? color : const Color(0xFF9E9E9E)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           SizedBox(width: 5.r),
-          if (widget.checked)
+          if (checked)
             Icon(Icons.check_box_rounded, color: color)
           else
             const Icon(
@@ -46,10 +51,7 @@ class _UiCheckButtonState extends State<UiCheckButton> {
               color: Color(0xFF9E9E9E),
             ),
           SizedBox(width: 5.r),
-          Text(
-            widget.title,
-            style: TextStyle(color: widget.checked ? color : null),
-          ),
+          Text(widget.title, style: TextStyle(color: checked ? color : null)),
           SizedBox(width: 5.r),
         ],
       ),
@@ -60,7 +62,11 @@ class _UiCheckButtonState extends State<UiCheckButton> {
             cursor: SystemMouseCursors.click,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () => widget.onChanged!(!widget.checked),
+              onTap: () {
+                checked = !checked;
+                setState(() {});
+                widget.onChanged!(checked);
+              },
               child: child,
             ),
           );

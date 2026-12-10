@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:fn_security/fn_security.dart';
 import 'package:http/http.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -45,16 +47,20 @@ class _UiModelViewerState extends State<UiModelViewer> {
         throw Exception('无法获取模型文件名');
       }
 
+      final modelName = FnSecurity.md5(fileName);
+
+
+
       // 获取应用数据目录
       final directory = await getApplicationSupportDirectory();
 
-      final cacheDir = Directory(p.join(directory.path, 'models'));
+      final cacheDir = Directory(p.join(directory.path, 'model'));
 
       if (!cacheDir.existsSync()) {
         await cacheDir.create(recursive: true);
       }
 
-      final file = File(p.join(cacheDir.path, fileName));
+      final file = File(p.join(cacheDir.path, modelName));
 
       // 检查缓存
       if (!file.existsSync() || await file.length() == 0) {
@@ -119,7 +125,7 @@ class _UiModelViewerState extends State<UiModelViewer> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(error!),
+            Text(error ?? '模型加载失败'),
             const SizedBox(height: 12),
             ElevatedButton(onPressed: prepareModel, child: const Text('重新加载')),
           ],
@@ -128,12 +134,19 @@ class _UiModelViewerState extends State<UiModelViewer> {
     }
 
     return ViewerWidget(
-      skyboxPath: 'packages/ui_model_viewer/assets/default_env_skybox.ktx',
+      //skyboxPath: 'packages/ui_model_viewer/assets/default_env_skybox.ktx',
       iblPath: 'packages/ui_model_viewer/assets/default_env_ibl.ktx',
       destroyEngineOnUnload: true,
       initial: const Center(child: CircularProgressIndicator()),
+      initialCameraPosition: Vector3(0, 0, 2.5),
       onViewerAvailable: (viewer) async {
-        await viewer.loadGltf(modelUri);
+        final asset = await viewer.loadGltf(modelUri);
+        await asset.transformToUnitCube();
+
+        final current = await asset.getLocalTransform();
+        final correction = Matrix4.rotationY(-math.pi / 2);
+        await asset.setTransform(correction.multiplied(current));
+
       },
     );
   }
