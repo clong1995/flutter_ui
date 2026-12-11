@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:fn_device/fn_device.dart';
-import 'package:http/http.dart';
 import 'package:material_ui/material_ui.dart' show Icons;
 import 'package:photo_view/photo_view_gallery.dart';
 import 'package:rpx/ext.dart';
@@ -88,8 +87,7 @@ class _UiPhotoViewState extends State<UiPhotoView> {
 
   Future<void> saveImage(String imageUrl) async {
     try {
-      final bytes = await readBytes(Uri.parse(imageUrl));
-      await UiPickImage.save(bytes: bytes);
+      await UiPickImage.saveUrl(url: imageUrl);
       // 保存成功
       unawaited(UiToast.show(.success()..text = '保存成功'));
     } on Exception {

@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
+import 'package:http/http.dart';
 import 'package:ui_pick_file/src/picker.dart';
 import 'package:ui_pick_file/ui_pick_file.dart' show PickerFile;
 
@@ -45,6 +46,25 @@ class UiPickFile {
     required String fileName,
     String? dialogTitle,
   }) async {
+    final outputFile = await FilePicker.saveFile(
+      dialogTitle: dialogTitle,
+      fileName: fileName,
+      bytes: bytes,
+    );
+    final p = outputFile?.path;
+    if (p != null) {
+      final file = File(p);
+      await file.writeAsBytes(bytes);
+    }
+    return p;
+  }
+
+  static Future<String?> saveUrl({
+    required String url,
+    required String fileName,
+    String? dialogTitle,
+  }) async {
+    final bytes = await readBytes(Uri.parse(url));
     final outputFile = await FilePicker.saveFile(
       dialogTitle: dialogTitle,
       fileName: fileName,

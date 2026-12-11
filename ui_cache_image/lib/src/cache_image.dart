@@ -68,7 +68,8 @@ class _UiCacheImageState extends State<UiCacheImage> {
         oldWidget.filterQuality != widget.filterQuality) {
       if (oldWidget.src != widget.src) {
         // debugPrint('image src changed');
-        setState(() => loading = true);
+        // setState(() => loading = true);
+        loading = true;
       }
       unawaited(loadImage());
     }
