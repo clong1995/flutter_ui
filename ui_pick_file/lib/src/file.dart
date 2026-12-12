@@ -36,8 +36,8 @@ class UiPickFile {
   }
 
   //选择任意目录
-  static Future<String?> dir() async {
-    return await FilePicker.getDirectoryPath();
+  static Future<Uri?> dir() async {
+    return await FilePicker.pickDirectory();
   }
 
   //保存任意文件
@@ -46,17 +46,12 @@ class UiPickFile {
     required String fileName,
     String? dialogTitle,
   }) async {
-    final outputFile = await FilePicker.saveFile(
+    final p = await FilePicker.saveFile(
       dialogTitle: dialogTitle,
       fileName: fileName,
       bytes: bytes,
     );
-    final p = outputFile?.path;
-    if (p != null) {
-      final file = File(p);
-      await file.writeAsBytes(bytes);
-    }
-    return p;
+    return p?.path;
   }
 
   static Future<String?> saveUrl({
@@ -65,16 +60,6 @@ class UiPickFile {
     String? dialogTitle,
   }) async {
     final bytes = await readBytes(Uri.parse(url));
-    final outputFile = await FilePicker.saveFile(
-      dialogTitle: dialogTitle,
-      fileName: fileName,
-      bytes: bytes,
-    );
-    final p = outputFile?.path;
-    if (p != null) {
-      final file = File(p);
-      await file.writeAsBytes(bytes);
-    }
-    return p;
+    return save(bytes: bytes, fileName: fileName, dialogTitle: dialogTitle);
   }
 }
