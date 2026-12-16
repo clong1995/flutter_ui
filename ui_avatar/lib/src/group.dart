@@ -14,6 +14,7 @@ class UiAvatarGroup extends StatelessWidget {
     final decoration = BoxDecoration(
       color: const Color(0xFFEEEEEE),
       borderRadius: .circular(5.r),
+      border: .all(color: const Color(0xFFEEEEEE))
     );
 
     if (images.isEmpty) {
