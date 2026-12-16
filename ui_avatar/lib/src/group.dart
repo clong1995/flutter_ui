@@ -3,20 +3,14 @@ import 'package:rpx/ext.dart';
 import 'package:ui_cache_image/ui_cache_image.dart';
 
 class UiAvatarGroup extends StatelessWidget {
-  const new({
-    required this.images,
-    super.key,
-    this.size,
-    this.thumbnail = false,
-  });
+  const new({required this.images, this.spacing, this.thumbnail = false});
 
   final List<String> images;
-  final double? size;
   final bool thumbnail;
+  final double? spacing;
 
   @override
   Widget build(BuildContext context) {
-    final wrapSize = size ?? 55.r;
     final decoration = BoxDecoration(
       color: const Color(0xFFEEEEEE),
       borderRadius: .circular(5.r),
@@ -24,43 +18,47 @@ class UiAvatarGroup extends StatelessWidget {
 
     if (images.isEmpty) {
       return Container(
-        width: wrapSize,
-        height: wrapSize,
-        padding: .all(2.r),
+        /*width: double.infinity,
+        height: double.infinity*/
         clipBehavior: .antiAlias,
         decoration: decoration,
       );
     }
 
-    double avatarSize = 0;
-
-    final avatar = images.length >= 9 ? images.sublist(0, 9) : images;
-
-    if (avatar.length == 1) {
-      avatarSize = wrapSize - 4.r;
-    } else if (avatar.length >= 2 && avatar.length <= 4) {
-      avatarSize = (wrapSize - 4.r) / 2;
-    } else if (avatar.length >= 4 && avatar.length <= 9) {
-      avatarSize = (wrapSize - 4.r) / 3;
+    final s = spacing ?? 2.r;
+    if (images.length == 1) {
+      return Container(
+        clipBehavior: .antiAlias,
+        decoration: decoration,
+        child: UiCacheImage(images[0], fit: .cover),
+      );
     }
+
+    var crossAxisCount = 1;
+    var count = 1;
+    if (images.length <=4 ) {
+      crossAxisCount = 2;
+      count = 4;
+    } else if (images.length > 4 ) {
+      crossAxisCount = 3;
+      count = 9;
+    }
+
+    final avatar = images.take(count).toList();
     return Container(
-      width: wrapSize,
-      height: wrapSize,
-      padding: .all(2.r),
+      padding: .all(s),
       clipBehavior: .antiAlias,
       decoration: decoration,
-      child: Wrap(
-        alignment: .center,
-        runAlignment: .center,
+      child: GridView.count(
+        physics: const NeverScrollableScrollPhysics(),
+        shrinkWrap: true,
+        crossAxisCount: crossAxisCount,
+        mainAxisSpacing: s,
+        crossAxisSpacing: s,
         children: avatar
             .map(
-              (e) => Container(
-                width: avatarSize,
-                height: avatarSize,
-                padding: .all(1.r),
-                child: UiCacheImage(e, fit: .cover, thumbnail: thumbnail),
-              ),
-            )
+              (e) => UiCacheImage(e, fit: .cover, thumbnail: thumbnail),
+        )
             .toList(),
       ),
     );
