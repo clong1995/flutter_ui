@@ -5,6 +5,9 @@ class FnNav {
 
   static GlobalKey<NavigatorState>? _navigatorKey;
 
+  static final RouteObserver<Route<dynamic>> routeObserver =
+      RouteObserver<Route<dynamic>>();
+
   static set navigatorKey(GlobalKey<NavigatorState> value) {
     _navigatorKey = value;
   }
@@ -123,6 +126,7 @@ class FnNavRoute<T> extends OverlayRoute<T> {
   Iterable<OverlayEntry> createOverlayEntries() {
     final content = FnNavScope(
       arguments: settings.arguments,
+      route: this,
       child: Builder(builder: builder),
     );
 
@@ -149,16 +153,27 @@ class FnNavRoute<T> extends OverlayRoute<T> {
 /// 所以不能继续使用 ModalRoute.of(context)。
 ///
 class FnNavScope extends InheritedWidget {
-  const new({required this.arguments, required super.child, super.key});
+  const new({
+    required this.arguments,
+    required this.route,
+    required super.child,
+    super.key,
+  });
 
   final Object? arguments;
+  final Route<dynamic> route;
 
   static Object? argumentsOf(BuildContext context) {
     return context.dependOnInheritedWidgetOfExactType<FnNavScope>()?.arguments;
   }
 
+  static Route<dynamic>? routeOf(BuildContext context) {
+    return context.dependOnInheritedWidgetOfExactType<FnNavScope>()?.route ??
+        ModalRoute.of(context);
+  }
+
   @override
   bool updateShouldNotify(FnNavScope oldWidget) {
-    return arguments != oldWidget.arguments;
+    return arguments != oldWidget.arguments || route != oldWidget.route;
   }
 }

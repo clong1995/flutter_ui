@@ -42,6 +42,7 @@ class App extends StatelessWidget {
         Locale('en'), // 英语
       ],
       navigatorKey: navigatorKey,
+      navigatorObservers: [FnNav.routeObserver],
       //pageRouteBuilder: FnNavRouteBuilder.new,
       debugShowCheckedModeBanner: false,
       color: UiTheme.primaryColor,
