@@ -1,10 +1,11 @@
 import 'package:flutter/widgets.dart';
 
 class UiWebview extends StatefulWidget {
-  const new({this.register, this.url = '', this.html = '', super.key});
+  const new({this.register, this.url = '', this.html = '', this.script = '', super.key});
 
   final String url;
   final String html;
+  final String script;
   final Map<String, Future<dynamic> Function(dynamic json)>? register;
 
   @override

@@ -13,11 +13,13 @@ class UiWebview extends StatefulWidget {
     super.key,
     this.url = '',
     this.html = '',
+    this.script = '',
     this.register,
   });
 
   final String url; //"packages/ui_captcha/html/captcha.html","https://pub.dev"
   final String html;
+  final String script;
   final Map<String, Future<dynamic> Function(dynamic json)>? register;
   final void Function()? onPageFinished;
 
@@ -98,7 +100,10 @@ class _UiWebviewState extends State<UiWebview> {
           // Update loading bar.
         },*/
         onPageFinished: (url) async {
-          var script = '';
+          var script =
+              '''
+          ${widget.script};
+          ''';
           //有函数需要调用时
           if (isRegister) {
             final callbacks = '_cbs${random}_';

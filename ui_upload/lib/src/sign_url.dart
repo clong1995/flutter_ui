@@ -1,4 +1,4 @@
-class SignUrl {
+class UiUploadSignUrl {
   String upload = '';
   String download = '';
 }

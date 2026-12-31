@@ -41,7 +41,7 @@ class UiUploadImageWidget extends StatefulWidget {
 
   //final String path;
 
-  final Future<List<SignUrl>> Function(List<String> fileName) signUrl;
+  final Future<List<UiUploadSignUrl>> Function(List<String> fileName) signUrl;
 
   @override
   State<UiUploadImageWidget> createState() => _UiUploadImageWidgetState();

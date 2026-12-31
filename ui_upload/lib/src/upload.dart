@@ -7,7 +7,7 @@ class Upload {
   //相机 type : video / photo
   static Future<String?> camera({
     required String type,
-    required Future<List<SignUrl>> Function(List<String> fileName) signUrl,
+    required Future<List<UiUploadSignUrl>> Function(List<String> fileName) signUrl,
     //required String path,
     double? maxWidth,
     double? maxHeight,
@@ -53,7 +53,8 @@ class Upload {
   //相机 type : video / photo
   static Future<List<String>?> gallery({
     required String type,
-    required Future<List<SignUrl>> Function(List<String> fileName) signUrl,
+    required Future<List<UiUploadSignUrl>> Function(List<String> fileName)
+    signUrl,
 
     // required String path,
     double? maxWidth,
@@ -134,7 +135,8 @@ class Upload {
 
   static Future<List<String>?> file({
     required String path,
-    required Future<List<SignUrl>> Function(List<String> fileName) signUrl,
+    required Future<List<UiUploadSignUrl>> Function(List<String> fileName)
+    signUrl,
     List<String>? allowedExtensions,
     int? limit,
     void Function(String download)? uploadStep,

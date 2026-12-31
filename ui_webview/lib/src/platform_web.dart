@@ -4,15 +4,15 @@ import 'package:flutter/widgets.dart';
 import 'package:webview_all/webview_all.dart';
 
 class UiWebview extends StatefulWidget {
-  const new({this.url = '', this.html = '', this.register, super.key});
+  const new({this.url = '', /* this.html = '', this.register,*/ super.key});
 
   final String url;
 
-  //这个不会用到
+  /* //这个不会用到
   final String html;
 
   //这个不会用到
-  final Map<String, Future<dynamic> Function(dynamic json)>? register;
+  final Map<String, Future<dynamic> Function(dynamic json)>? register;*/
 
   @override
   State<UiWebview> createState() => _UiWebviewState();
